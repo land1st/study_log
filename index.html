@@ -148,7 +148,7 @@ html,body{background:var(--g50);font-family:'Pretendard',-apple-system,sans-seri
 .day-title{font-size:24px;font-weight:700;letter-spacing:-.6px;line-height:1.3}
 .day-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .day-nav{display:flex;align-items:center;gap:2px;background:#fff;border:1px solid var(--g200);border-radius:20px;padding:2px}
-.day-nav button{background:none;border:none;cursor:pointer;height:32px;min-width:32px;padding:0 10px;border-radius:16px;font-size:16px;color:var(--g700);font-family:'Pretendard',sans-serif}
+.day-nav button{background:none;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;height:34px;min-width:34px;padding:0 8px;border-radius:17px;color:var(--g700);font-family:'Pretendard',sans-serif}
 .day-nav button:hover:not(:disabled){background:var(--g100)}
 .day-nav button:disabled{color:var(--g200);cursor:default}
 .day-nav .today-btn{font-size:13px;font-weight:600;color:var(--primary-dark)}
@@ -162,13 +162,14 @@ html,body{background:var(--g50);font-family:'Pretendard',-apple-system,sans-seri
 .add-card input,.add-card select,.add-card textarea,.drawer input,.drawer textarea{font-family:'Pretendard',sans-serif;font-size:14px;border:1px solid var(--g200);border-radius:12px;background:var(--g50);color:var(--g900);outline:none;transition:border-color .15s,box-shadow .15s}
 .add-card input,.add-card select,.drawer .fg input{height:44px;padding:0 14px;width:100%}
 .add-card textarea,.drawer textarea{padding:12px 14px;line-height:1.8;resize:vertical;width:100%;box-sizing:border-box}
-.add-card textarea{min-height:104px}
+.add-card textarea{min-height:76px;max-height:240px}
 .add-card input:focus,.add-card select:focus,.add-card textarea:focus,.drawer input:focus,.drawer textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-light)}
 .btn-lg{height:44px;padding:0 24px;border-radius:12px;font-weight:600}
 .btn-ghost{height:44px;padding:0 16px;border:1px solid var(--g200);border-radius:12px;background:#fff;color:var(--g700)}
 .detail-wrap{flex:1 1 100%;display:flex;flex-direction:column;gap:6px}
 .detail-wrap label{font-size:12px;font-weight:500}
-.hint{display:flex;justify-content:space-between;gap:12px;font-size:12px;color:var(--g500)}
+.dl-row{display:flex;justify-content:space-between;align-items:baseline}
+.dl-row span{font-size:12px;color:var(--g500)}
 
 .sec-hd{display:flex;justify-content:space-between;align-items:baseline;margin:28px 0 12px}
 .sec-hd h2{font-size:18px;font-weight:700;letter-spacing:-.4px}
@@ -189,8 +190,8 @@ html,body{background:var(--g50);font-family:'Pretendard',-apple-system,sans-seri
 .ent-note{color:var(--g500);flex-shrink:0;display:flex}
 .ent-min{font-size:14px;font-weight:600;flex-shrink:0}
 .ent-empty{padding:14px 0;border-top:1px solid var(--g100);font-size:13px;color:var(--g500)}
-.cat-add{margin-top:auto;height:40px;border-radius:12px;border:1px dashed #b9b6a8;background:none;color:var(--g500);font:500 13px 'Pretendard',sans-serif;cursor:pointer;transition:background .15s}
-.cat-add:hover{background:var(--g50)}
+.cat-add{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px 0 8px;margin-left:-8px;border:none;border-radius:10px;background:none;color:var(--g500);font:500 13px 'Pretendard',sans-serif;cursor:pointer;transition:background .15s,color .15s}
+.cat-add:hover{background:var(--g50);color:var(--primary-dark)}
 
 .cmp-card{border:none;border-radius:20px;padding:26px 28px;box-shadow:var(--sh);display:flex;flex-direction:column;gap:22px;margin:0}
 .cmp-total{display:flex;flex-wrap:wrap;gap:20px 44px;align-items:center}
@@ -241,12 +242,16 @@ html,body{background:var(--g50);font-family:'Pretendard',-apple-system,sans-seri
 .dr-foot>div{display:flex;gap:8px}
 .dr-del{height:44px;padding:0 6px;border:none;background:none;color:#b4332a;font:500 14px 'Pretendard',sans-serif;cursor:pointer}
 .dr-foot .btn{height:44px;border-radius:12px}
+button:focus-visible,.ent:focus-visible,.tab:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.drive-user svg[style*="--g200"]{display:none}
+.drive-user span[style*="var(--g400)"]{color:var(--g500)!important;font-size:12px;line-height:1.5}
 
 @media(max-width:1023px){.cat-grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){
   .drawer-ov{align-items:flex-end}
   .drawer{width:100%;height:auto;max-height:92vh;border-radius:20px 20px 0 0;padding:22px 20px 28px}
   .cmp-who{flex-basis:100%}.cmp-delta{flex-basis:auto;text-align:left}
+  .add-card>.btn-primary{flex:1 1 100%}
 }
 
 /* PC (사이드바) */
@@ -462,9 +467,9 @@ html,body{background:var(--g50);font-family:'Pretendard',-apple-system,sans-seri
     </div>
     <div class="day-right">
       <div class="day-nav">
-        <button onclick="changeDay(-1)" aria-label="이전 날">‹</button>
+        <button onclick="changeDay(-1)" aria-label="이전 날"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
         <button class="today-btn" id="todayBtn" onclick="goToday()">오늘</button>
-        <button onclick="changeDay(1)" id="dayNext" aria-label="다음 날">›</button>
+        <button onclick="changeDay(1)" id="dayNext" aria-label="다음 날"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
       </div>
       <div class="day-total"><span>총 학습</span><strong id="dayTotal"></strong></div>
     </div>
@@ -478,9 +483,8 @@ html,body{background:var(--g50);font-family:'Pretendard',-apple-system,sans-seri
     <button class="btn btn-ghost" id="detailToggle" onclick="toggleDetail()" aria-controls="detailWrap"></button>
     <button class="btn btn-primary btn-lg" onclick="addLog()">+ 추가</button>
     <div class="detail-wrap" id="detailWrap">
-      <label for="ldetail">상세 메모</label>
-      <textarea id="ldetail" rows="4" placeholder="오늘 배운 점, 느낀 점, 다음에 할 일을 자유롭게 적어보세요" oninput="document.getElementById('detailCnt').textContent=this.value.length+'자'"></textarea>
-      <div class="hint"><span>Enter로 줄을 바꿔 자유롭게 적을 수 있어요. 기록을 눌러 다시 열어 고칠 수도 있어요.</span><span id="detailCnt">0자</span></div>
+      <div class="dl-row"><label for="ldetail">상세 메모</label><span id="detailCnt">0자</span></div>
+      <textarea id="ldetail" rows="2" placeholder="오늘 배운 점, 느낀 점, 다음에 할 일을 적어보세요. Enter로 줄을 바꿀 수 있어요." oninput="this.style.height='auto';this.style.height=Math.min(this.scrollHeight+2,240)+'px';document.getElementById('detailCnt').textContent=this.value.length+'자'"></textarea>
     </div>
   </div>
 
@@ -1009,6 +1013,7 @@ function renderCatSelects(){
   const sentCatEl = document.getElementById('sent-cat');
   if(catEl) catEl.innerHTML = opts;
   if(sentCatEl) sentCatEl.innerHTML = opts;
+  if(catEl) catEl.value = defaultCatId();
   if(document.getElementById('catGrid')) renderLogs();
 }
 
@@ -1117,6 +1122,12 @@ const NOTE_ICON = '<span class="ent-note"><svg width="14" height="14" viewBox="0
 let viewDate = today();
 let editId = null;
 
+// 기록 추가 폼의 기본 카테고리: '독서'가 있으면 독서, 없으면 첫 번째
+function defaultCatId(){
+  const c = categories.find(x=>x.name==='독서') || categories[0];
+  return c ? c.id : '';
+}
+
 function changeDay(dir){
   const next = addDays(viewDate, dir);
   if(next > today()) return;
@@ -1151,6 +1162,8 @@ function addLog(){
   renderLogs();
   ['ltitle','lmin','lmemo','ldetail'].forEach(id=>document.getElementById(id).value='');
   document.getElementById('detailCnt').textContent='0자';
+  document.getElementById('ldetail').style.height='';
+  document.getElementById('cat').value=defaultCatId();
   toast('기록됐어요!');
 }
 
@@ -1197,7 +1210,7 @@ function renderLogs(){
         <div class="cat-total" style="color:${p.dark}">${tot}<small>분</small></div>
       </div>
       ${rows}
-      <button class="cat-add" onclick="focusAdd('${c.id}')">+ ${esc(c.name)} 기록 추가</button>
+      <button class="cat-add" onclick="focusAdd('${c.id}')" aria-label="${esc(c.name)} 기록 추가"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>기록 추가</button>
     </article>`;
   }).join('');
 
